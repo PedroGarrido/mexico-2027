@@ -19,7 +19,7 @@ function makeDay(date,plans,bookings,activities,people,i){
  const activity=plans.length?plans.map(p=>{
    const linked=related(p,activities).length;
    const names=selectedPeople(p.group,people).map(p=>p.name);
-   return button('itinerary',p.id,`<span class="day-record-icon" aria-hidden="true">📍</span>${row(p.title,p.place||'Lugar por concretar')}<span class="day-people">👥 ${esc(names.join(' · ')||p.group||'Sin asignar')}</span>${linked?'<span class="day-mini-label">Con opciones investigadas</span>':''}`);
+   return button('itinerary',p.id,`<span class="day-record-icon" aria-hidden="true">📍</span>${row(p.title,p.place||'Lugar por concretar')}<span class="day-people">👥 ${esc(names.join(' · ')||p.group||'Sin asignar')}</span><span class="day-mini-label">${esc(p.status||'Por definir')}</span>${linked?'<span class="day-mini-label">Con opciones investigadas</span>':''}`);
  }).join(''):'<p class="day-empty">Sin actividades registradas.</p>';
  const rides=bookings.filter(b=>isTransport(b)&&dateMatch(b,date));
  const routes=plans.map(p=>p.place).filter(x=>/[→↔]/.test(x||''));
@@ -41,7 +41,7 @@ function render(o){
  const filters=`<div class="filterrow day-filters"><select data-filter="itineraryRegion" aria-label="Filtrar por zona">${options(zones,o.filter.itineraryRegion)}</select><select data-filter="itineraryGroup" aria-label="Filtrar por grupo">${options(groups,o.filter.itineraryGroup)}</select><span class="count-pill">${dates.length} días · ${filtered.length} planes</span></div>`;
  return o.pagehead('EL VIAJE DÍA A DÍA','Itinerario completo','Resumen por día: qué hacemos, con quién, traslados, alojamiento y previsión. Pulsa un elemento para ver sus detalles.',o.buttonAdd('itinerary','Añadir plan'))+filters+`<div class="day-collection">${dates.length?dates.map((d,i)=>makeDay(d,map.get(d),o.bookings,o.activities,o.people,i)).join(''):'<div class="empty">No hay jornadas con estos filtros.</div>'}</div>`;
 }
-function openDetail(kind,id,db){
+function openDetail(kind,id,db,editAllowed=false){
  let title='',subtitle='',status='',body='';
  const field=(label,value)=>value?`<div class="day-detail-field"><b>${esc(label)}</b><p>${esc(value)}</p></div>`:'';
  if(kind==='empty-lodging'||kind==='empty-transport'){
@@ -68,7 +68,7 @@ function openDetail(kind,id,db){
    body=field('Viajeros',b.travelers||'Sin asignar')+field('Detalles',b.description)+field('Referencia',b.reference||'No registrada')+(b.url&&/^https:\/\//i.test(b.url)?`<a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="${esc(b.url)}">Consultar reserva ↗</a>`:'');
  }else return;
  const root=document.getElementById('modalRoot');if(!root)return;
- root.innerHTML=`<div class="modal-backdrop" id="editorBackdrop"><section class="modal day-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">${esc(subtitle)}</div><h2 id="modalTitle">${esc(title)}</h2>${status?`<div class="day-detail-status"><span class="day-status">${esc(status)}</span></div>`:''}</div><button class="iconbtn" data-action="close-modal" aria-label="Cerrar detalles">✕</button></div><div class="modal-body day-detail-body">${body}</div><div class="modal-foot"><span class="muted">México ’27 · Ficha de detalle</span><button class="btn btn-outline" data-action="close-modal">Cerrar</button></div></section></div>`;
+ root.innerHTML=`<div class="modal-backdrop" id="editorBackdrop"><section class="modal day-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">${esc(subtitle)}</div><h2 id="modalTitle">${esc(title)}</h2>${status?`<div class="day-detail-status"><span class="day-status">${esc(status)}</span></div>`:''}</div><button class="iconbtn" data-action="close-modal" aria-label="Cerrar detalles">✕</button></div><div class="modal-body day-detail-body">${body}</div><div class="modal-foot"><span class="muted">México ’27 · Ficha de detalle</span><div class="day-detail-actions">${editAllowed&&['itinerary','activities','bookings'].includes(kind)?`<button class="btn btn-primary" data-action="edit" data-type="${esc(kind)}" data-id="${esc(id)}">Editar</button>`:''}<button class="btn btn-outline" data-action="close-modal">Cerrar</button></div></div></section></div>`;
  root.querySelector('[data-action="close-modal"]')?.focus();
 }
 window.MXDayCards={render,openDetail};
