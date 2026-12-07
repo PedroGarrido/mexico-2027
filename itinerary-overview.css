@@ -36,6 +36,7 @@
 .day-detail-modal .modal-head .eyebrow{color:#885572;letter-spacing:.55px;font-size:11px}
 .day-detail-modal .modal-head h2{color:#30172f;line-height:1.25}
 .day-detail-status{margin-top:10px}
+.day-detail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .day-status{display:inline-block;background:#f8e6ef;color:#832251;border-radius:20px;padding:4px 9px;font-weight:750;font-size:11px}
 .day-detail-body{color:#4d3a4d;font-size:14px;line-height:1.75;display:flex;flex-direction:column;gap:15px}
 .day-detail-body>p{margin:0}
@@ -71,5 +72,6 @@
 .day-people{font-size:10px}
 .day-detail-modal{max-height:calc(100vh - 26px)}
 .day-detail-modal .modal-head h2{font-size:18px}
+.day-detail-modal .modal-foot{flex-wrap:wrap;gap:10px}
 }
 @media print{.day-overview,.day-segment{break-inside:avoid;box-shadow:none}.day-record{border:0;border-top:1px solid #eee2e8}.day-chevron{display:none}}
