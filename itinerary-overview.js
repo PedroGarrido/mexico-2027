@@ -23,9 +23,9 @@ function makeDay(date,plans,bookings,activities,people,i){
  }).join(''):'<p class="day-empty">Sin actividades registradas.</p>';
  const rides=bookings.filter(b=>isTransport(b)&&dateMatch(b,date));
  const routes=plans.map(p=>p.place).filter(x=>/[→↔]/.test(x||''));
- const transit=rides.map(bookingRow).join('')+(routes.length?`<p class="day-info">↗ Ruta planteada: ${esc(routes.join(' · '))}. Medio y horario por confirmar.</p>`:'')||'<p class="day-empty">Traslados por concretar.</p>';
+ const transit=(rides.length?rides.map(bookingRow).join(''):button('empty-transport',date,row('Transporte por concretar','Consultar qué falta por organizar')))+(routes.length?`<p class="day-info">↗ Ruta planteada: ${esc(routes.join(' · '))}. Medio y horario por confirmar.</p>`:'');
  const stays=bookings.filter(b=>b.kind==='Alojamiento'&&dateMatch(b,date));
- const lodging=stays.length?stays.map(bookingRow).join(''):'<p class="day-empty">Alojamiento no vinculado a esta fecha.</p>';
+ const lodging=stays.length?stays.map(bookingRow).join(''):button('empty-lodging',date,row('Sin alojamiento vinculado','Consultar los detalles pendientes'));
  const weather=button('weather',date,row('Pronóstico todavía no disponible','Temperatura · lluvia · viento'));
  return `<article class="day-overview" id="dia-${esc(date)}"><header class="day-heading"><span class="day-number">${String(i+1).padStart(2,'0')}</span><div><h2>${esc(dateText(date,{weekday:'long',day:'numeric',month:'long'}))}</h2><p>${esc(locations||'Destino por concretar')} · ${esc(date.slice(0,4))}</p></div><span class="day-count">${plans.length} ${plans.length===1?'plan':'planes'}</span></header>
  <div class="day-overview-grid">${segment('Actividades y viajeros','🎟️','activity',activity,plans.length)}${segment('Transporte','🚌','transport',transit)}${segment('Alojamiento','🛏️','lodging',lodging)}${segment('Previsión del tiempo','⛅','weather',weather)}</div></article>`;
@@ -44,7 +44,11 @@ function render(o){
 function openDetail(kind,id,db){
  let title='',subtitle='',status='',body='';
  const field=(label,value)=>value?`<div class="day-detail-field"><b>${esc(label)}</b><p>${esc(value)}</p></div>`:'';
- if(kind==='weather'){
+ if(kind==='empty-lodging'||kind==='empty-transport'){
+   title=kind==='empty-lodging'?'Alojamiento por concretar':'Transporte por concretar';
+   subtitle=dateText(id,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+   body='<p>No hay una reserva vinculada a esta fecha en los datos compartidos. Esto no significa que no exista una reserva: puede estar pendiente de registrar o de asignar sus fechas.</p><button class="btn btn-outline" type="button" data-nav="reservas">Consultar vuelos y reservas →</button>';
+ }else if(kind==='weather'){
    title='Previsión del tiempo';
    subtitle=dateText(id,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
    body='<p>La previsión para esta fecha todavía no está disponible. Este espacio queda preparado para temperatura, lluvia y viento cuando se acerque el viaje.</p><p>Para actividades sensibles al clima, como los vuelos en globo, confirma las condiciones con el operador.</p>';
