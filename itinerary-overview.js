@@ -1,11 +1,11 @@
 (function dailyModule(){
 'use strict';
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&gt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateText=(iso,options={})=>!iso?'Sin fecha':new Intl.DateTimeFormat('es-ES',{timeZone:'UTC',...options}).format(new Date(iso+'T12:00:00Z'));
 const norm=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const selectedPeople=(group,people)=>group==='Todos'?people.filter(p=>p.group!=='Contactos'):people.filter(p=>p.group===group);
 const isTransport=b=>/vuelo|traslado|alquiler|transporte|tren|autob[uú]s|coche|ferry|barco/i.test(b.kind||'');
-const dateMatch=(b,d)=>b.startDate&&b.endDate?b.startDate<=d&&d<b.endDate:b.date===d;
+const dateMatch=(b,d)=>{const start=b.startDate||b.date;return start&&b.endDate?start<=d&&d<b.endDate:b.date===d;};
 function related(plan,activities){
  const text=norm((plan.title||'')+' '+(plan.place||''));
  return activities.filter(a=>a.date===plan.date&&[...norm(a.title).split(/\s+/),...norm(a.location).split(/\s+/)].some(t=>t.length>=7&&text.includes(t)));
