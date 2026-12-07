@@ -1,0 +1,75 @@
+/* México '27 · Itinerario diario (sobre Mexicano elegante) */
+.day-collection{display:flex;flex-direction:column;gap:23px;margin-top:8px}
+.day-overview{border:1px solid var(--mx-line,#ebdde2);background:#fffaf7;border-radius:20px;box-shadow:0 6px 24px #65083f0a;padding:20px;scroll-margin-top:94px}
+.day-heading{display:flex;align-items:center;gap:13px;margin-bottom:17px}
+.day-heading h2{color:var(--mx-plum,#30172f);font-size:20px;line-height:1.28;margin:0;text-transform:capitalize;letter-spacing:-.3px}
+.day-heading p{color:#736273;font-size:12px;margin:4px 0 0}
+.day-number{display:grid;place-items:center;flex:none;width:39px;height:39px;border-radius:13px;background:#f9e4ed;color:#9e145d;font-size:14px;font-weight:850}
+.day-count{margin-left:auto;white-space:nowrap;font-size:11px;color:#865575;background:#fbeaf2;border-radius:20px;padding:5px 10px;font-weight:700}
+.day-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.day-segment{min-width:0;border:1px solid #ecdee5;background:#fff;border-radius:15px;overflow:hidden}
+.day-segment--activity{grid-column:1/-1;border-top:3px solid #b91070}
+.day-segment--transport{border-top:3px solid #009d98}
+.day-segment--lodging{border-top:3px solid #e6ac24}
+.day-segment--weather{grid-column:1/-1;border-top:3px solid #85638d}
+.day-segment-title{display:flex;align-items:center;gap:8px;padding:12px 15px 9px}
+.day-segment-title h3{margin:0;color:#65083f;font-size:13px;font-weight:800;letter-spacing:0}
+.day-segment-title>span:first-child{font-size:17px}
+.day-segment-count{margin-left:auto;color:#8f225d;background:#fcebf3;border-radius:14px;font-size:10px;padding:2px 7px;font-weight:800}
+.day-segment-content{padding:0 12px 12px}
+.day-record{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;text-align:left;background:#fff;border:1px solid #efdfE6;border-radius:11px;color:#30172f;cursor:pointer;min-height:56px;transition:background .15s,border-color .15s,transform .15s;flex-wrap:wrap}
+.day-record+.day-record{margin-top:7px}
+.day-record:hover{background:#fff5fa;border-color:#cf91b1;transform:translateY(-1px)}
+.day-record:focus-visible{outline:3px solid #009d98;outline-offset:2px}
+.day-record-icon{flex:none;display:grid;place-items:center;width:34px;height:34px;background:#fbe5ee;border-radius:10px;font-size:16px}
+.day-record-main{display:flex;flex-direction:column;gap:3px;flex:1;min-width:120px}
+.day-record-main strong{font-size:13px;font-weight:800;color:#30172f;line-height:1.35}
+.day-record-main small{font-size:11px;color:#6b5968;line-height:1.5}
+.day-people{font-size:10px;color:#8a2862;background:#fbedf4;padding:5px 8px;border-radius:20px;max-width:100%;line-height:1.45}
+.day-mini-label{font-size:10px;color:#007a75;font-weight:800}
+.day-chevron{margin-left:auto;font-size:25px;line-height:1;color:#b91070;font-weight:300;flex:none}
+.day-empty,.day-info{font-size:12px;color:#756374;margin:2px 4px 9px;line-height:1.65}
+.day-info{background:#f3faf9;border-radius:10px;padding:8px 11px;color:#285d5a;margin:8px 0 0}
+.day-segment--weather .day-record{background:#fcf8fc}
+.day-detail-modal{width:min(720px,100%);border:1px solid #eddbe5}
+.day-detail-modal .modal-head{gap:16px}
+.day-detail-modal .modal-head .eyebrow{color:#885572;letter-spacing:.55px;font-size:11px}
+.day-detail-modal .modal-head h2{color:#30172f;line-height:1.25}
+.day-detail-status{margin-top:10px}
+.day-status{display:inline-block;background:#f8e6ef;color:#832251;border-radius:20px;padding:4px 9px;font-weight:750;font-size:11px}
+.day-detail-body{color:#4d3a4d;font-size:14px;line-height:1.75;display:flex;flex-direction:column;gap:15px}
+.day-detail-body>p{margin:0}
+.day-detail-field{border-bottom:1px solid #f1e7eb;padding-bottom:13px}
+.day-detail-field:last-child{border-bottom:0}
+.day-detail-field>b{display:block;color:#65083f;font-size:12px;margin:0 0 5px}
+.day-detail-field p{margin:0;white-space:pre-wrap}
+.day-detail-field .day-record{margin-top:9px}
+.day-packages{margin:8px 0 5px}
+.day-packages>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid #eee1e7}
+.day-packages>div span{color:#695a68}
+.day-packages>div strong{color:#30172f;white-space:nowrap}
+.day-detail-field small{color:#725a70}
+@media(min-width:1050px){
+.day-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.day-segment--activity{grid-column:1/-1}
+}
+@media(max-width:720px){
+.day-collection{gap:16px}
+.day-overview{padding:13px;border-radius:16px}
+.day-heading{gap:9px;margin-bottom:12px}
+.day-number{width:34px;height:34px;border-radius:10px;font-size:12px}
+.day-heading h2{font-size:16px}
+.day-heading p{font-size:11px}
+.day-count{font-size:10px;padding:4px 7px}
+.day-overview-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+.day-segment--activity,.day-segment--weather{grid-column:1}
+.day-segment-title{padding:11px 12px 8px}
+.day-segment-content{padding:0 10px 10px}
+.day-record{padding:10px;gap:8px}
+.day-record-main{min-width:100px}
+.day-record-main strong{font-size:12px}
+.day-people{font-size:10px}
+.day-detail-modal{max-height:calc(100vh - 26px)}
+.day-detail-modal .modal-head h2{font-size:18px}
+}
+@media print{.day-overview,.day-segment{break-inside:avoid;box-shadow:none}.day-record{border:0;border-top:1px solid #eee2e8}.day-chevron{display:none}}
