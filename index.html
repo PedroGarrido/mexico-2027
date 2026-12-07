@@ -263,7 +263,7 @@ function searchModal(){let all=[...db.itinerary.map(x=>({...x,section:'itinerari
 document.addEventListener('click',async ev=>{
 const nav=ev.target.closest('[data-nav]');if(nav){ev.preventDefault();closeModal();navGo(nav.dataset.nav);return}
 const el=ev.target.closest('[data-action]');if(!el)return;const action=el.dataset.action,id=el.dataset.id,type=el.dataset.type;
-if(action==='view-day-detail'){MXDayCards.openDetail(el.dataset.detailKind,el.dataset.detailId,db);return;}
+if(action==='view-day-detail'){MXDayCards.openDetail(el.dataset.detailKind,el.dataset.detailId,db,canEdit());return;}
 if(action==='edit')openEditor(type,id);
 else if(action==='close-modal')closeModal();
 else if(action==='delete'){if(confirm('¿Eliminar este elemento?')){const ok=await commitMutation(next=>{next[type]=next[type].filter(x=>x.id!==id)},'Elemento eliminado');if(ok)closeModal();}}
