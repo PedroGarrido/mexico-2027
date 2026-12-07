@@ -71,3 +71,24 @@ antes de fusionar la [PR #1](https://github.com/PedroGarrido/mexico-2027/pull/1)
 Las URLs de preview se consultan en **Cloudflare → Workers & Pages → mexico-2027 → Previews**.
 La URL de preview puede ser pública y la app usa las mismas credenciales
 públicas de Supabase que las otras copias; no introducir datos sensibles.
+
+## Itinerario diario · tarjetas overview
+
+El itinerario agrupa los planes existentes por fecha, sin escribir ni modificar registros
+de Supabase. Cada día presenta cuatro bloques compactos y accesibles:
+**actividades y participantes**, **transporte**, **alojamiento** y
+**previsión del tiempo** (pendiente de datos meteorológicos reales).
+Al pulsar cada elemento se abre una ficha de detalle reutilizando los datos
+de planes, actividades y reservas. Las comparativas y precios siguen en
+`Actividades` y los enlaces de reservas se conservan.
+
+Los transportes y alojamientos se vinculan mediante las fechas de
+`bookings`. Para alojamientos de varias noches, rellena **Fecha** (entrada)
+y **Fecha de salida** en `Vuelos y reservas`; el intervalo incluye entrada y
+excluye salida. Una reserva sin fecha de salida no se interpreta como una
+estancia de duración conocida. Los apartados sin registros muestran
+explícitamente que faltan datos, en lugar de inventar reservas.
+
+Componentes: `itinerary-overview.js` y `itinerary-overview.css`.
+El detalle meteorológico es intencionadamente un marcador futuro:
+todavía no se consulta ninguna API de previsiones.
