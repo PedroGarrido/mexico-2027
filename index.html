@@ -234,6 +234,16 @@ function showFaq(){return `${pagehead('ANTES DE VIAJAR','Preguntas frecuentes','
 <p><strong>Cambio de hora:</strong> Holbox, Playa del Carmen y Cancún (Quintana Roo) van una hora por delante de Valladolid y Chichén Itzá (Yucatán). Ejemplo: las 17:00 en Valladolid son las 18:00 en Holbox.</p>
 <p class="muted">Fuentes: <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" target="_blank" rel="noopener noreferrer"><u>cálculo solar NOAA</u></a>, <a href="https://aa.usno.navy.mil/faq/RST_defs" target="_blank" rel="noopener noreferrer"><u>definiciones astronómicas del USNO</u></a> y <a href="https://www.cenam.mx/hora_oficial/Default2.aspx" target="_blank" rel="noopener noreferrer"><u>hora oficial de México</u></a>.</p>
 </details>
+<details style="border-top:1px solid var(--mx-line);padding:16px 0 8px">
+<summary style="cursor:pointer;font-weight:750">¿Qué diferencia horaria hay con España?</summary>
+<p>Durante el viaje (19 de febrero a 5 de marzo de 2027), comparado con <strong>Madrid y la España peninsular</strong>:</p>
+<ul>
+<li><strong>7 horas menos (UTC−6):</strong> Ciudad de México, Teotihuacán, Puebla, Cholula, Mérida, Celestún, costa norte de Yucatán, Valladolid, Chichén Itzá y Conhuás/Calakmul (Campeche). Las 12:00 en Madrid son las 05:00 allí.</li>
+<li><strong>6 horas menos (UTC−5):</strong> Chiquilá, Holbox, Playa del Carmen y Cancún (Quintana Roo). Las 12:00 en Madrid son las 06:00 allí.</li>
+</ul>
+<p>Al pasar de Valladolid o Chichén Itzá a Chiquilá y Holbox se adelanta el reloj una hora. Los horarios de vuelos, ferris y reservas se leen en la hora local del lugar indicado.</p>
+<p class="muted">Fuentes: <a href="https://www.cenam.mx/hora_oficial/Default2.aspx" target="_blank" rel="noopener noreferrer"><u>hora oficial de México</u></a> y <a href="https://www.boe.es/buscar/doc.php?id=DOUE-Z-2026-70018" target="_blank" rel="noopener noreferrer"><u>calendario europeo de cambios de hora</u></a>.</p>
+</details>
 </div>`;}
 function showNotas(){const cats=['Todas',...new Set(db.notes.map(n=>n.category))];const notes=[...db.notes].filter(n=>filter.notes==='Todas'||n.category===filter.notes).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));return `${pagehead('IDEAS, DECISIONES Y PREGUNTAS','Bloc de notas','Anota propuestas, acuerdos y dudas sueltas. Las notas importantes pueden quedar fijadas arriba.',buttonAdd('notes','Nueva nota'))}<div class="filterrow"><select data-filter="notes">${cats.map(c=>`<option ${filter.notes===c?'selected':''}>${e(c)}</option>`).join('')}</select><span class="count-pill">${notes.length} notas</span></div><div class="notes-grid">${notes.map(n=>`<div class="panel note-card"><div class="note-cat">${n.pinned?'📌 · ':''}${e(n.category)}</div><h3>${e(n.title)}</h3><p>${e(n.body)}</p><div class="note-bottom"><span class="muted" style="font-size:11px">${n.pinned?'Fijada':'Nota de viaje'}</span><div style="display:flex"><button class="iconbtn" data-action="pin" data-id="${e(n.id)}" aria-label="Fijar o desfijar" title="Fijar o desfijar">${n.pinned?'📌':'♧'}</button>${actions('notes',n.id)}</div></div></div>`).join('')}</div>${!notes.length?'<div class="empty">No hay notas. Puedes añadir una nueva.</div>':''}`}
 function showAjustes(){const c=cloud.state;const mode=c.configured
