@@ -17,7 +17,16 @@
 .cloud-alert{border:1px solid #e9dbaa;background:#fff8df;color:#775a25;border-radius:12px;padding:12px 16px;margin:4px 0 20px;font-size:12px}
 button:disabled,input:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:750px){.cloud-status{display:none}.top-actions .btn{font-size:11px;padding:8px}}
-.activity-stage+.activity-stage{margin-top:32px}.activity-stage-head{margin:0 0 12px}.activity-stage-head h2{margin:2px 0 0}.activity-stage-head .eyebrow{margin-bottom:3px}
+.activity-stage+.activity-stage{margin-top:24px}
+.activity-stage-head{display:block;cursor:pointer;list-style:none;padding:12px 14px;border:1px solid var(--mx-line);border-radius:14px;background:var(--white)}
+.activity-stage-head::-webkit-details-marker{display:none}
+.activity-stage-head:hover{border-color:var(--mx-pink)}
+.activity-stage-head:focus-visible{outline:3px solid var(--mx-turquoise);outline-offset:3px}
+.activity-stage-head h2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;font-size:clamp(16px,2.2vw,20px)}
+.activity-stage-head .eyebrow{display:block;margin-bottom:3px}.activity-stage-meta{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.activity-stage-chevron{display:inline-block;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px}
+.activity-stage[open] .activity-stage-chevron{transform:rotate(45deg);margin-top:-4px}
+.activity-stage-body{padding-top:12px}
 </style>
 <link rel="stylesheet" href="./fiesta.css"/>
 <style>
@@ -213,6 +222,8 @@ function activityStage(a){
   return /yucatan/.test(place)?'02':'other';
 }
 function renderActivityCard(a){return `<article class="panel activity"><div class="activity-top"><div class="activity-head"><div class="activity-emoji">${e(a.emoji||'🎟️')}</div><div style="flex:1;min-width:0"><h3>${e(a.title)}</h3><div class="muted" style="font-size:11px">${e(a.location)} · ${dateFmt(a.date)}</div></div>${tag(a.status)}</div><p class="desc">${e(a.description)}</p>${a.details?`<div class="muted" style="font-size:11px;line-height:1.6">${e(a.details)}</div>`:''}</div>${a.packages?.length?`<div class="packages"><details><summary>Ver ${a.packages.length} opciones y precios ▾</summary>${a.packages.map(p=>`<div class="package-row"><span>${e(p[0])}</span><strong>${eur(p[1])}</strong></div>`).join('')}<div class="muted" style="font-size:10px;padding-top:6px">Ofertas orientativas de noviembre de 2026, sin disponibilidad para 2027 confirmada.</div></details></div>`:''}<div class="activity-bottom"><div>${a.price!==null&&a.price!==undefined?`<span class="price">${eur(a.price)}<small> / persona desde</small></span>`:'<span class="muted" style="font-size:12px">Precio por investigar</span>'}</div><div style="display:flex;gap:7px">${a.url?`<a href="${safeUrl(a.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-small">Web oficial ↗</a>`:''}${actions('activities',a.id)}</div></div></article>`;}
+const collapsedActivityStages=new Set();
+document.addEventListener('toggle',({target})=>{if(!target.isConnected||!target.matches?.('details[data-activity-stage]'))return;const id=target.dataset.activityStage;if(target.open)collapsedActivityStages.delete(id);else collapsedActivityStages.add(id);},true);
 function showActividades(){
   const vals=['Todas','Investigado','Previsto','En revisión','Por definir','Por decidir','Por investigar'];
   const filtered=db.activities.filter(a=>filter.activity==='Todas'||a.status===filter.activity);
@@ -223,7 +234,7 @@ function showActividades(){
     const cards=groups.get(id);
     if(!cards.length && (id==='other'||filter.activity!=='Todas'))return '';
     cards.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
-    return `<section class="activity-stage" aria-labelledby="activity-stage-${id}"><div class="section-title activity-stage-head"><div>${dates?`<div class="eyebrow">ETAPA ${id} · ${e(dates)}</div>`:''}<h2 id="activity-stage-${id}">${e(title)}</h2></div><span class="count-pill">${cards.length} ${cards.length===1?'actividad':'actividades'}</span></div>${cards.length?`<div class="catalog">${cards.map(renderActivityCard).join('')}</div>`:'<div class="empty">Todavía no hay actividades para esta etapa.</div>'}</section>`;
+    return `<details class="activity-stage" data-activity-stage="${id}" ${collapsedActivityStages.has(id)?'':'open'}><summary class="activity-stage-head"><h2><span>${dates?`<span class="eyebrow">ETAPA ${id} · ${e(dates)}</span>`:''}<span>${e(title)}</span></span><span class="activity-stage-meta"><span class="count-pill">${cards.length} ${cards.length===1?'actividad':'actividades'}</span><span class="activity-stage-chevron" aria-hidden="true"></span></span></h2></summary><div class="activity-stage-body">${cards.length?`<div class="catalog">${cards.map(renderActivityCard).join('')}</div>`:'<div class="empty">Todavía no hay actividades para esta etapa.</div>'}</div></details>`;
   }).join('');
   return `${pagehead('EXCURSIONES Y EXPERIENCIAS','Actividades','Actividades organizadas por etapas del viaje. Los precios son orientativos, no tarifas reservadas.',buttonAdd('activities','Añadir actividad'))}<div class="filterrow"><select data-filter="activity" aria-label="Filtrar actividades por estado">${vals.map(v=>`<option ${filter.activity===v?'selected':''}>${v}</option>`).join('')}</select><span class="count-pill">${filtered.length} actividades</span></div>${filtered.length?sections:'<div class="empty">No hay actividades con este filtro.</div>'}`;
 }
