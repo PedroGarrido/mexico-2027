@@ -212,6 +212,28 @@ function showFaq(){return `${pagehead('ANTES DE VIAJAR','Preguntas frecuentes','
 <p>Antes de elegir, comprobad que el móvil admite eSIM y está libre de operador, y comparad cobertura en México, gigas, vigencia y si permite compartir datos. Seguid las instrucciones de cada proveedor: instalar y activar no siempre son lo mismo.</p>
 <p>Al llegar, seleccionad la eSIM como línea de datos y desactivad la itinerancia en la línea española para evitar cargos de datos. Proveedor y tarifa, aún por decidir.</p>
 </details>
+<details style="border-top:1px solid var(--mx-line);padding:16px 0 8px">
+<summary style="cursor:pointer;font-weight:750">¿A qué hora amanece y anochece?</summary>
+<p>Horarios aproximados del viaje de 2027, en la <strong>hora local de cada parada</strong>. El fin del crepúsculo civil indica cuándo queda poca luz natural; no equivale a oscuridad total. Las nubes, montañas y edificios pueden acortar la luz útil.</p>
+<div style="overflow-x:auto">
+<table class="data-table">
+<caption style="text-align:left;padding:8px 0">Horas de luz por parada</caption>
+<thead><tr><th scope="col">Zona y fecha</th><th scope="col">Sale el sol</th><th scope="col">Se pone</th><th scope="col">Fin del crepúsculo</th></tr></thead>
+<tbody><tr><th scope="row" style="text-align:left">Ciudad de México · 19–24 feb</th><td style="white-space:nowrap">07:00–07:03</td><td style="white-space:nowrap">18:38–18:40</td><td style="white-space:nowrap">19:00–19:02</td></tr>
+<tr><th scope="row" style="text-align:left">Teotihuacán · 21 feb</th><td style="white-space:nowrap">07:01</td><td style="white-space:nowrap">18:38</td><td style="white-space:nowrap">19:00</td></tr>
+<tr><th scope="row" style="text-align:left">Puebla y Cholula · 22 feb</th><td style="white-space:nowrap">06:57</td><td style="white-space:nowrap">18:36</td><td style="white-space:nowrap">18:58</td></tr>
+<tr><th scope="row" style="text-align:left">Mérida · 24–26 feb</th><td style="white-space:nowrap">06:21–06:23</td><td style="white-space:nowrap">18:01–18:02</td><td style="white-space:nowrap">18:23–18:24</td></tr>
+<tr><th scope="row" style="text-align:left">Celestún · 25 feb</th><td style="white-space:nowrap">06:25</td><td style="white-space:nowrap">18:05</td><td style="white-space:nowrap">18:27</td></tr>
+<tr><th scope="row" style="text-align:left">Conhuás y Calakmul · 26–27 feb</th><td style="white-space:nowrap">06:19–06:21</td><td style="white-space:nowrap">18:04–18:05</td><td style="white-space:nowrap">18:26–18:27</td></tr>
+<tr><th scope="row" style="text-align:left">Costa norte de Yucatán (San Benito) · 27 feb</th><td style="white-space:nowrap">06:20</td><td style="white-space:nowrap">18:01</td><td style="white-space:nowrap">18:24</td></tr>
+<tr><th scope="row" style="text-align:left">Valladolid · 28 feb</th><td style="white-space:nowrap">06:14</td><td style="white-space:nowrap">17:57</td><td style="white-space:nowrap">18:19</td></tr>
+<tr><th scope="row" style="text-align:left">Chichén Itzá · 1 mar</th><td style="white-space:nowrap">06:15</td><td style="white-space:nowrap">17:59</td><td style="white-space:nowrap">18:21</td></tr>
+<tr><th scope="row" style="text-align:left">Holbox · 1–2 mar</th><td style="white-space:nowrap">07:09–07:10</td><td style="white-space:nowrap">18:54</td><td style="white-space:nowrap">19:16</td></tr>
+<tr><th scope="row" style="text-align:left">Playa del Carmen y Cancún · 2–5 mar</th><td style="white-space:nowrap">07:05–07:08</td><td style="white-space:nowrap">18:53–18:54</td><td style="white-space:nowrap">19:16–19:17</td></tr></tbody></table>
+</div>
+<p><strong>Cambio de hora:</strong> Holbox, Playa del Carmen y Cancún (Quintana Roo) van una hora por delante de Valladolid y Chichén Itzá (Yucatán). Ejemplo: las 17:00 en Valladolid son las 18:00 en Holbox.</p>
+<p class="muted">Fuentes: <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" target="_blank" rel="noopener noreferrer"><u>cálculo solar NOAA</u></a>, <a href="https://aa.usno.navy.mil/faq/RST_defs" target="_blank" rel="noopener noreferrer"><u>definiciones astronómicas del USNO</u></a> y <a href="https://www.cenam.mx/hora_oficial/Default2.aspx" target="_blank" rel="noopener noreferrer"><u>hora oficial de México</u></a>.</p>
+</details>
 </div>`;}
 function showNotas(){const cats=['Todas',...new Set(db.notes.map(n=>n.category))];const notes=[...db.notes].filter(n=>filter.notes==='Todas'||n.category===filter.notes).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));return `${pagehead('IDEAS, DECISIONES Y PREGUNTAS','Bloc de notas','Anota propuestas, acuerdos y dudas sueltas. Las notas importantes pueden quedar fijadas arriba.',buttonAdd('notes','Nueva nota'))}<div class="filterrow"><select data-filter="notes">${cats.map(c=>`<option ${filter.notes===c?'selected':''}>${e(c)}</option>`).join('')}</select><span class="count-pill">${notes.length} notas</span></div><div class="notes-grid">${notes.map(n=>`<div class="panel note-card"><div class="note-cat">${n.pinned?'📌 · ':''}${e(n.category)}</div><h3>${e(n.title)}</h3><p>${e(n.body)}</p><div class="note-bottom"><span class="muted" style="font-size:11px">${n.pinned?'Fijada':'Nota de viaje'}</span><div style="display:flex"><button class="iconbtn" data-action="pin" data-id="${e(n.id)}" aria-label="Fijar o desfijar" title="Fijar o desfijar">${n.pinned?'📌':'♧'}</button>${actions('notes',n.id)}</div></div></div>`).join('')}</div>${!notes.length?'<div class="empty">No hay notas. Puedes añadir una nueva.</div>':''}`}
 function showAjustes(){const c=cloud.state;const mode=c.configured
